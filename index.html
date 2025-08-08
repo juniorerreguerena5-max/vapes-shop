@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VapeZone</title>
+  <style>
+    /* Reset y básicos */
+    body, html {
+      margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0a; color: #ddd;
+      overflow-x: hidden;
+    }
+
+    /* Intro (animación humo) */
+    .intro {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    #smokeVideo {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+      z-index: -1;
+    }
+    .intro-text {
+      color: #00ffcc;
+      font-size: 3em;
+      text-shadow: 0 0 10px #00ffcc;
+      z-index: 10;
+    }
+
+    /* Contenido principal oculto al inicio */
+    #main.hidden {
+      display: none;
+    }
+
+    /* Contenedor principal */
+    #main {
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Botones principales */
+    .main-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: linear-gradient(45deg, #00ffcc, #008080);
+      border: none;
+      padding: 20px 40px;
+      font-size: 1.5em;
+      color: #0a0a0a;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00ffcc;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00fff7;
+    }
+
+    /* Secciones */
+    section {
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+
+    /* Shop y sus subapartados */
+    .shop-category {
+      margin-bottom: 30px;
+    }
+    .shop-category h2 {
+      border-bottom: 2px solid #00ffcc;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      color: #00ffd6;
+      font-weight: 700;
+      text-shadow: 0 0 8px #00ffd6;
+    }
+
+    /* Listas productos */
+    ul.products-list {
+      list-style: none;
+      padding-left: 0;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #004040;
+      border-radius: 8px;
+      background: #001f1f;
+      box-shadow: inset 0 0 10px #004040;
+    }
+    ul.products-list li {
+      padding: 10px 15px;
+      border-bottom: 1px solid #004040;
+    }
+    ul.products-list li:last-child {
+      border-bottom: none;
+    }
+    ul.products-list li a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      display: block;
+      transition: color 0.2s ease;
+    }
+    ul.products-list li a:hover {
+      color: #00ffcc;
+    }
+
+    /* Información */
+    #info {
+      font-size: 1.2em;
+      color: #00ffcc;
+      text-align: center;
+    }
+    #info a {
+      display: inline-block;
+      margin-top: 20px;
+      background: #00ffcc;
+      color: #0a0a0a;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 20px #00ffcc;
+      transition: background 0.3s ease;
+    }
+    #info a:hover {
+      background: #00d1b2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro humo -->
+  <div id="intro" class="intro">
+    <video autoplay muted id="smokeVideo">
+      <source src="images/humo.mp4" type="video/mp4" />
+      Tu navegador no soporta video.
+    </video>
+    <h1 class="intro-text">Bienvenido a VapeZone</h1>
+  </div>
+
+  <!-- Sonido -->
+  <audio id="vapeSound" src="sounds/vape-sound.mp3"></audio>
+
+  <!-- Contenido principal -->
+  <div id="main" class="hidden">
+    <div class="main-buttons">
+      <button id="btnShop" class="btn">SHOP</button>
+      <button id="btnInfo" class="btn">INFORMACIÓN</button>
+    </div>
+
+    <!-- Shop -->
+    <section id="shop" class="active">
+      <div class="shop-category">
+        <h2>🌺 TORCH 🌺</h2>
+        <ul class="products-list">
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Torch%207.5" target="_blank" rel="noopener noreferrer">Torch 7.5: $73,000</a></li>
+        </ul>
+      </div>
+
+      <div class="shop-category">
+        <h2>💨 Recargables</h2>
+        <ul class="products-list">
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Smok%20Vape%20Pen%20V2Kit" target="_blank" rel="noopener noreferrer">Smok Vape Pen V2Kit: $32,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Smok%20Vape%20Pen%20V2Kit%20%2B%20L%C3%ADquido" target="_blank" rel="noopener noreferrer">Smok Vape Pen V2Kit + Líquido: $40,500</a></li>
+        </ul>
+      </div>
+
+      <div class="shop-category">
+        <h2>💨 Descartables</h2>
+        <ul class="products-list">
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Ignite%20V400%20ICE" target="_blank" rel="noopener noreferrer">Ignite V400 ICE (40K): $40,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20ElfBar%20Ice%20King" target="_blank" rel="noopener noreferrer">ElfBar Ice King (40K): $34,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Lost%20Mary%20Mixer" target="_blank" rel="noopener noreferrer">Lost Mary Mixer (30K): $31,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Ignite%20V250" target="_blank" rel="noopener noreferrer">Ignite V250 (25K): $33,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Lost%20Angel" target="_blank" rel="noopener noreferrer">Lost Angel (20K): $24,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Ignite%20V150" target="_blank" rel="noopener noreferrer">Ignite V150 (15K): $23,900</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Lost%20Mary%20OS" target="_blank" rel="noopener noreferrer">Lost Mary OS (5K): $19,300</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Smok%20Spaceman" target="_blank" rel="noopener noreferrer">Smok Spaceman (25K): $24,000</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Reabbets%20Touch" target="_blank" rel="noopener noreferrer">Reabbets Touch (10K): $19,500 (1x15,500 o 2x28,500)</a></li>
+          <li><a href="https://wa.me/542262556407?text=Hola%2C%20quiero%20comprar%20el%20Woorf" target="_blank" rel="noopener noreferrer">Woorf (15K): (1x15,500 o 2x28,500)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Información -->
+    <section id="info">
+      <p>Para más información contáctanos por WhatsApp:</p>
+      <a href="https://wa.me/542262556407" target="_blank" rel="noopener noreferrer">Enviar mensaje</a>
+    </section>
+  </div>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('main');
+    const vapeSound = document.getElementById('vapeSound');
+    const btnShop = document.getElementById('btnShop');
+    const btnInfo = document.getElementById('btnInfo');
+    const shopSection = document.getElementById('shop');
+    const infoSection = document.getElementById('info');
+
+    // Mostrar contenido principal después de video (10 seg)
+    window.addEventListener('load', () => {
+      vapeSound.play().catch(() => {
+        // En caso de que el sonido no pueda reproducirse automáticamente
+      });
+
+      setTimeout(() => {
+        intro.style.display = 'none';
+        main.classList.remove('hidden');
+      }, 10000); // 10 segundos
+    });
+
+    // Botones para mostrar secciones
+    btnShop.addEventListener('click', () => {
+      shopSection.classList.add('active');
+      infoSection.classList.remove('active');
+    });
+
+    btnInfo.addEventListener('click', () => {
+      infoSection.classList.add('active');
+      shopSection.classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
